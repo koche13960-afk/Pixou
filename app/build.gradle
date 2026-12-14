@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'fr.pixou.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "fr.pixou.app"
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        pixou {
+            storeFile file('pixou.keystore')
+            storePassword 'pixou123'
+            keyAlias 'pixou'
+            keyPassword 'pixou123'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.pixou
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.pixou
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

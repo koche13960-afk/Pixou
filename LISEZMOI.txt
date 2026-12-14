@@ -1,0 +1,32 @@
+PIXOU - appli Android
+=====================
+
+Installer l'appli sur ton téléphone :
+
+1. Installe Android Studio (gratuit) : https://developer.android.com/studio
+2. Dézippe ce dossier, puis dans Android Studio : File > Open > choisis le dossier "Pixou-Android".
+   La première fois, Android Studio télécharge ce qu'il lui faut (quelques minutes).
+   S'il signale qu'il manque le "Gradle wrapper", accepte sa proposition de le créer.
+3. Fabrique l'appli : Build > Build App Bundle(s) / APK(s) > Build APK(s).
+   Le fichier est créé dans app/build/outputs/apk/debug/app-debug.apk
+4. Envoie app-debug.apk sur ton téléphone (câble, Google Drive, mail…) et ouvre-le.
+   Android demande d'autoriser l'installation d'applis de cette source : accepte.
+
+Autre méthode : branche le téléphone en USB (avec le "débogage USB" activé
+dans les options pour les développeurs) et clique sur le bouton Play vert.
+
+Au premier lancement, accepte l'autorisation "Activité physique" :
+c'est ce qui permet à Pixou de lire ton podomètre.
+
+Comment marchent les vrais pas :
+- Le téléphone compte tes pas toute la journée, même quand Pixou est fermé.
+- Quand tu ouvres Pixou, il récupère les pas faits depuis la dernière fois.
+- 500 pas = 1 pièce, 250 pas = 1 point de métamorphose, et la marche le fait maigrir.
+- Objectif du jour : 6 000 pas = 15 pièces bonus.
+- Les pas ne comptent qu'à partir de la première ouverture de l'appli.
+- Si le téléphone redémarre, les pas faits avant le redémarrage et pas encore
+  récupérés par Pixou sont perdus. Ouvre Pixou de temps en temps.
+
+Les photos du studio s'enregistrent dans Images/Pixou.
+
+Pour modifier le jeu : remplace app/src/main/assets/index.html puis refais l'étape 3.
