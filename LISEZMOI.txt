@@ -30,3 +30,10 @@ Comment marchent les vrais pas :
 Les photos du studio s'enregistrent dans Images/Pixou.
 
 Pour modifier le jeu : remplace app/src/main/assets/index.html puis refais l'étape 3.
+
+Copains (version 2) :
+- Il faut l'appli sur les deux téléphones Android.
+- Allumez le Bluetooth, le Wi-Fi et la localisation.
+- Bouton Copains > « Chercher des copains » sur les deux téléphones, en même temps.
+- Au premier essai, accepte « Appareils à proximité » et « Localisation ».
+- Une fois connectés : visite, câlin, cadeau de 10 pièces, et duels (course, attrape-bouffe).

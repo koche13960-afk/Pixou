@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pixou</title>
-<meta name="claude:search" content="Pixou est un animal virtuel façon Tamagotchi en pixel art. On fait éclore un œuf, on le nourrit selon ses goûts (sucré, salé, épicé…), il grossit ou maigrit, on l'habille avec 100 vêtements de styles rap, gothique, latino, classe, rock, sport, kawaii, pirate, western et fête débloqués grâce à des mini-jeux, on lui fait faire du sport et de la muscu, on le prend en photo en studio, on meuble sa chambre (lit, jouets, déco, murs) et on le promène au bord de la mer. Il se métamorphose selon son alimentation, son poids, le sport et les soins en 30 formes communes, rares, épiques ou extrêmement rares, rangées dans un bestiaire.">
+<meta name="claude:search" content="Pixou est un animal virtuel façon Tamagotchi en pixel art. On fait éclore un œuf, on le nourrit selon ses goûts (sucré, salé, épicé…), il grossit ou maigrit, on l'habille avec 100 vêtements de styles rap, gothique, latino, classe, rock, sport, kawaii, pirate, western et fête débloqués grâce à des mini-jeux, on lui fait faire du sport et de la muscu, on le prend en photo en studio, on meuble sa chambre (lit, jouets, déco, murs), on rencontre les Pixou des copains à proximité pour des duels et on le promène au bord de la mer. Il se métamorphose selon son alimentation, son poids, le sport et les soins en 30 formes communes, rares, épiques ou extrêmement rares, rangées dans un bestiaire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -203,7 +203,7 @@ const FORMS=[
 ["Cornu",1,"ears",["horns"],"stripes",0,"#b39cff","#e1d8ff","#8a6fe0","#fff3c4",["force"]],
 ["Dinou",1,"round",["crest","tail"],"belly",0,"#5fcf7a","#b6f0c4","#e9ffb0","#2f9a4c",["force","sale"]],
 ["Fantômou",1,"round",[],"",1,"#f4f4ff","#ffffff","#dcdcf5","#dcdcf5",["neglige","maigre"]],
-["Chaton étoilé",1,"cat",["starant"],"stars",0,"#5b6cdf","#97a4f5","#ffd23f","#ffd23f",["jeux","propre"]],
+["Chaton étoilé",1,"cat",["starant"],"stars",0,"#5b6cdf","#97a4f5","#ffd23f","#ffd23f",["jeux","sociable"]],
 ["Renardou",1,"cat",["tail"],"belly",0,"#ff8a3d","#ffc49a","#fff4e6","#ff8a3d",["balade","sport"]],
 ["Lapin des neiges",1,"bunny",[],"spots",0,"#ffffff","#ffffff","#bfe3ff","#bfe3ff",["propre","sain"]],
 ["Poisson-lune",1,"round",["fins"],"stripes",0,"#ffd84d","#fff1a8","#3d9be9","#3d9be9",["balade","gros"]],
@@ -214,7 +214,7 @@ const FORMS=[
 ["Robotix",2,"round",["antenna"],"stripes",0,"#b8c2cc","#e3e8ee","#8a96a3","#ff4d5e",["force","jeux"]],
 ["Dragonnet",2,"ears",["wings","crest","tail"],"belly",0,"#2fbf8f","#8ff0cf","#ffe08a","#1d8a66",["force","sport","piment"]],
 ["Spectre royal",2,"round",["halo"],"stars",1,"#d9ccff","#f1ebff","#ffd23f","#ffd23f",["neglige","calme"]],
-["Licorne arc-en-ciel",3,"cat",["unicorn","wings"],"stars",0,"#ffe6f5","#ffffff","#ff7fc8","#b39cff",["parfait","sucre","propre"]],
+["Licorne arc-en-ciel",3,"cat",["unicorn","wings"],"stars",0,"#ffe6f5","#ffffff","#ff7fc8","#b39cff",["parfait","sucre","sociable"]],
 ["Phénix",3,"round",["flame","wings","tail"],"belly",0,"#ffb21e","#ffe08a","#ff4d2e","#ff4d2e",["parfait","piment","sport"]],
 ["Pixou cosmique",3,"ears",["starant","wings"],"stars",0,"#4b2fa6","#7c5ce0","#ffd23f","#9ad0ff",["parfait","jeux","balade"]]
 ].map(f=>({n:f[0],r:f[1],h:f[2],f:f[3],p:f[4],gh:f[5],b:f[6],l:f[7],s:f[8],ft:f[9],tg:f[10]}));
@@ -287,8 +287,8 @@ const FOODS=[["Pomme","apple","sain",18,3],["Carotte","carrot","sain",15,2],["Br
 
 const rnd=n=>Math.floor(Math.random()*n);
 function fresh(keep){const tk=Object.keys(TASTES),lv=tk[rnd(5)];let ht=tk[rnd(5)];while(ht===lv)ht=tk[rnd(5)];
-const s={stage:'egg',taps:0,name:'',col:rnd(BABY.length),born:0,t:Date.now(),hunger:80,joy:80,clean:100,energy:90,weight:45,force:10,poop:0,nextPoop:0,sleep:false,xp:0,need:120,form:-1,evo:0,love:lv,hate:ht,known:{},hist:{m:{},sp:0,g:0,w:0,cs:0,cl:0,cn:0},home:{wall:0,floor:0,rug:1,bed:0,deco:0,toys:[]},hown:[],coins:20,owned:[0,20,60],eq:{},seen:[],shells:0,steps:0,saved:Date.now()};
-if(keep){['coins','owned','eq','seen','shells','steps','home','hown'].forEach(k=>s[k]=keep[k])}return s}
+const s={stage:'egg',taps:0,name:'',col:rnd(BABY.length),born:0,t:Date.now(),hunger:80,joy:80,clean:100,energy:90,weight:45,force:10,poop:0,nextPoop:0,sleep:false,xp:0,need:120,form:-1,evo:0,love:lv,hate:ht,known:{},hist:{m:{},sp:0,g:0,w:0,cs:0,cl:0,cn:0},home:{wall:0,floor:0,rug:1,bed:0,deco:0,toys:[]},hown:[],friends:{},uid:Math.random().toString(36).slice(2,10),coins:20,owned:[0,20,60],eq:{},seen:[],shells:0,steps:0,saved:Date.now()};
+if(keep){['coins','owned','eq','seen','shells','steps','home','hown','friends','uid'].forEach(k=>s[k]=keep[k])}return s}
 function load(){try{const s=localStorage.getItem(KEY);return s?Object.assign(fresh(),JSON.parse(s)):null}catch(e){return null}}
 let S=load()||fresh(),dirty=false;
 function save(){S.saved=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}dirty=true}
@@ -310,7 +310,7 @@ const tune=a=>a.forEach((f,i)=>setTimeout(()=>beep(f,.08),i*90));
 let cx=x;
 const R=(a,b,w,h,c)=>{cx.fillStyle=c;cx.fillRect(Math.round(a),Math.round(b),w,h)};
 function spr(rows,pal,a,b,s=1,cut=1,g=cx){a=Math.round(a);b=Math.round(b);rows.forEach((r,j)=>{const n=Math.ceil(r.length*cut);for(let i=0;i<n;i++){const c=pal[r[i]];if(c){g.fillStyle=c;g.fillRect(a+i*s,b+j*s,s,s)}}})}
-function petPal(F){const c=F||BABY[S.col%BABY.length];return{o:DK,b:c.b,l:c.l,s:c.s||c.l,f:c.ft||c.b,c:'#ff8fa3',e:'#2a1d33',w:'#ffffff',m:'#8a2f45',r:'#ff6b81',t:'#5ec8ff',y:'#ffd23f',g:'#46b85a',k:'#7a4b2e'}}
+function petPal(F,col){const c=F||BABY[(col==null?S.col:col)%BABY.length];return{o:DK,b:c.b,l:c.l,s:c.s||c.l,f:c.ft||c.b,c:'#ff8fa3',e:'#2a1d33',w:'#ffffff',m:'#8a2f45',r:'#ff6b81',t:'#5ec8ff',y:'#ffd23f',g:'#46b85a',k:'#7a4b2e'}}
 function pattern(r,p){const a=r.map(s=>s.split('')),put=(y,c,ch)=>{if(a[y]&&a[y][c]==='b')a[y][c]=ch};
 if(p==='spots')[[4,4],[4,5],[5,4],[9,12],[10,12],[10,11],[11,4],[12,5],[12,10],[5,11]].forEach(q=>put(q[0],q[1],'s'));
 if(p==='stripes')[5,10,12].forEach(y=>{for(let c=0;c<16;c++)put(y,c,'s')});
@@ -328,7 +328,7 @@ if(m==='sad'){set(8,"obcctbbmmbbbccbo");set(9,"obbbbbmbbmbbbbbo")}
 if(m==='left'){set(6,"oblbewbbbewbbbbo");set(7,"obbbeebbbeebbbbo")}
 if(m==='right'){set(6,"oblbbbewbbbewbbo");set(7,"obbbbbeebbbeebbo")}
 if(F&&F.gh){set(14,"..obbobbobbobo..");set(15,"...o..o..o..o...")}else{if(o.leg===1)set(15,"...oo.....oo....");if(o.leg===2)set(15,".....oo..oo.....")}
-const pal=petPal(F),rows=F&&F.p?pattern(r,F.p):r,fe=F?F.f:[];
+const pal=petPal(F,o.col),rows=F&&F.p?pattern(r,F.p):r,fe=F?F.f:[];
 fe.forEach(n=>{if(FEAT[n].back)FEAT[n].L.forEach(l=>L.push({x:l.x,y:l.y,rows:l.rows,pal}))});
 L.push({x:0,y:0,rows,pal});
 if(hd&&hd.top)L.push({x:0,y:-hd.top.length+1,rows:hd.top,pal});
@@ -417,6 +417,7 @@ const af=fr>>1;
 if(mode==='walk')beach(walkOff);else if(mode==='run')beach(walkOff);else if(mode==='photo')BGS[photo.bg][1]();else room();
 if(S.stage==='egg'){const w=eggWob>0?(eggWob%2?2:-2):0;spr(SP.egg,{o:DK,l:'#fffaf0',s:'#ff9ec7'},48+w,40,2);if(hatchT>0&&hatchT%2)R(0,0,W,H,'rgba(255,255,255,.7)')}
 else if(mode==='catch'){const g=game;g.items.forEach(it=>spr(SP[it.k],G,it.x,it.y,2));paint(x,petLayers({m:moodT>0?mood:'eat',leg:hold?1+(af>>1)%2:0}),g.px,58,2,wk())}
+else if(mode==='visit'&&NB.peer){room();const P2=NB.peer;paint(x,petLayers({m:moodT>0?mood:(af%40<2?'blink':'happy')}),4,32+(af%10<5?0:1),3,wk());paint(x,petLayers({form:P2.form,col:P2.col,eq:P2.eq,m:af%46<2?'blink':(moodT>0?'happy':'base')}),68,32+((af+5)%10<5?0:1),3,P2.k)}
 else if(mode==='run'){const g=game;g.obs.forEach(o=>spr(SP.crab,G,o.x,62,2));paint(x,petLayers({m:moodT>0?mood:'happy',leg:g.h?0:1+(af>>1)%2}),14,40-g.h,2,wk())}
 else{
 if(mode==='home'||mode==='muscu'||mode==='simon'||mode==='guess'||mode==='eat'||mode==='wash'||mode==='evo')for(let i=0;i<S.poop;i++)spr(SP.poop,G,[6,98,84][i],72,2);
@@ -469,12 +470,12 @@ if(S.sleep&&S.energy>=100){S.sleep=false;say(N()+' se réveille en pleine forme 
 function addXP(n){if(S.stage==='pet')S.xp+=n}
 
 /* évolution */
-const TAG={sain:'mange sain',sucre:'aime le sucré',sale:'aime le salé',piment:"aime l'épicé",acide:"aime l'acide",gros:'bien rond',maigre:'tout maigre',mince:'mince',sport:'sportif',force:'musclé',jeux:'joueur',balade:'promeneur',propre:'toujours propre',parfait:'soins parfaits',neglige:'négligé',calme:'calme'};
+const TAG={sain:'mange sain',sucre:'aime le sucré',sale:'aime le salé',piment:"aime l'épicé",acide:"aime l'acide",gros:'bien rond',maigre:'tout maigre',mince:'mince',sport:'sportif',force:'musclé',jeux:'joueur',sociable:'sociable',balade:'promeneur',propre:'toujours propre',parfait:'soins parfaits',neglige:'négligé',calme:'calme'};
 function traits(){const h=S.hist,t=[],n=h.cn||0,care=n?h.cs/n:60,cln=n?h.cl/n:70;
 if(n>=.2){if(care>=75)t.push('parfait');if(care<45)t.push('neglige');if(cln>=75)t.push('propre')}
 if(S.weight>=65)t.push('gros');else if(S.weight<25)t.push('maigre');else if(S.weight<42)t.push('mince');
 const ms=Object.entries(h.m||{}).sort((a,b)=>b[1]-a[1]),tot=ms.reduce((a,b)=>a+b[1],0);if(tot>=3&&ms[0])t.push(ms[0][0]);
-if(h.sp>=3)t.push('sport');if(S.force>=45)t.push('force');if(h.g>=3)t.push('jeux');if(h.w>=2)t.push('balade');if(h.g+h.sp<=1)t.push('calme');
+if(h.sp>=3)t.push('sport');if(S.force>=45)t.push('force');if(h.g>=3)t.push('jeux');if(h.w>=2)t.push('balade');if(h.g+h.sp<=1)t.push('calme');if((h.f||0)>=2)t.push('sociable');
 return t}
 function pickForm(){const tr=traits();let c=[];
 FORMS.forEach((f,i)=>{if(i===S.form)return;const k=f.tg.filter(g=>tr.includes(g)).length;if(f.r<=1?k>0:k===f.tg.length)c.push([i,RW[f.r]*(1+2*k)])});
@@ -487,7 +488,7 @@ say(N()+' est devenu '+f.n+' ('+RAR[f.r]+')'+(why.length?' parce qu\'il est '+wh
 
 /* interface */
 const STATS=[['hunger','Faim','apple',''],['joy','Joie','heart',''],['clean','Propreté','bubble',''],['energy','Énergie','moon',''],['force','Force','dumb','fo'],['xp','Métamorphose','spark','xp']];
-const ACTS=[['feed','Manger','apple'],['games','Jeux','pad'],['sport','Sport','dumb'],['dress','Habits','shirt'],['home','Maison','house'],['photo','Photo','camera'],['beast','Bestiaire','book'],['wash','Laver','bubble'],['sleep','Dormir','moon'],['walk','Balade','feet']];
+const ACTS=[['feed','Manger','apple'],['games','Jeux','pad'],['sport','Sport','dumb'],['dress','Habits','shirt'],['home','Maison','house'],['photo','Photo','camera'],['beast','Bestiaire','book'],['wash','Laver','bubble'],['sleep','Dormir','moon'],['walk','Balade','feet'],['friends','Copains','heart']];
 function icon(c,k){c.width=8;c.height=8;const g=c.getContext('2d'),r=SP[k];r.forEach((row,j)=>{for(let i=0;i<row.length;i++){const col=G[row[i]];if(col){g.fillStyle=col;g.fillRect(i+Math.floor((8-row.length)/2),j+Math.floor((8-r.length)/2),1,1)}}})}
 document.getElementById('stats').innerHTML=STATS.map(s=>`<div class="st"><canvas data-ic="${s[2]}"></canvas><div>${s[1]}<div class="bar"><i id="b-${s[0]}" class="${s[3]}"></i></div></div></div>`).join('')+`<div class="st full"><canvas data-ic="burger"></canvas><div>Poids : <span id="wl"></span><div class="wg"><b id="wm"></b></div></div></div>`;
 document.getElementById('acts').innerHTML=ACTS.map(a=>`<button id="a-${a[0]}"><canvas data-ic="${a[2]}"></canvas><span>${a[1]}</span></button>`).join('');
@@ -527,6 +528,13 @@ dress:()=>{const st=STY[wtab];return `<h2>Garde-robe · ${S.owned.length}/100</h
 <div class="row"><button data-strip>Tout enlever</button><button data-close>Fermer</button></div>`},
 home:()=>{const c=HCAT[htab],list=c[1];return `<h2>Maison de ${esc(N())}</h2><p>Touche un jouet dans la chambre pour qu'il joue avec. Un bon lit l'aide à récupérer plus vite.</p><div class="chips">${Object.keys(HCAT).map(k=>`<button data-htab="${k}" class="${k===htab?'sel':''}">${HCAT[k][0]}</button>`).join('')}</div>
 <div class="grid g3">${list.map((it,i)=>{const own=it[1]===0||S.hown.includes(htab+i),on=htab==='toys'?S.home.toys.includes(i):S.home[htab]===i;return `<button data-home="${i}" class="${own?(on?'wear':''):'lock'}">${htab==='toys'?`<canvas data-ic="${it[2]}"></canvas>`:`<canvas class="rm" data-rm="${i}"></canvas>`}${it[0]}<small>${own?(on?(htab==='toys'?'Posé':'Installé'):'À toi'):it[1]+' pièces'}${htab==='bed'&&it[2]?' · énergie +'+it[2]:''}</small></button>`}).join('')}</div>${htab==='toys'?'<p style="margin-top:8px">3 jouets maximum dans la chambre. Chaque jouet posé l\'aide à moins s\'ennuyer.</p>':''}${close}`},
+friends:()=>{const fl=friendList(),top=!NBOK?"<p>Pour rencontrer des copains, il faut l'appli Android sur les deux téléphones.</p>":NB.st==='search'?'<p>Recherche des copains à proximité… Approchez les téléphones : ton copain doit aussi appuyer sur « Chercher des copains ».</p><div class="row"><button data-nbstop>Arrêter</button></div>':'<p>Approchez vos téléphones et appuyez tous les deux sur « Chercher des copains ». Le Bluetooth et le Wi-Fi doivent être allumés.</p><div class="row"><button class="go" data-nbsearch>Chercher des copains</button></div>';
+return `<h2>Copains</h2>${top}<h2 style="margin-top:14px;font-size:19px">Carnet d'amis · ${fl.length}</h2>${fl.length?`<div class="grid">${fl.map((f,i)=>`<button tabindex="-1"><canvas class="pv" data-fr="${i}"></canvas>${esc(f.name)}<small>${f.n} rencontre${f.n>1?'s':''}</small></button>`).join('')}</div>`:"<p>Pas encore d'amis. Va rencontrer quelqu'un !</p>"}${close}`},
+visit:()=>`<h2>Visite de ${esc(NB.peer?NB.peer.name:'ton copain')}</h2><p>Jouez ensemble ! Dans un duel, le gagnant reçoit 15 pièces et le perdant 5.</p><div class="games">
+<button data-duel="run"><canvas data-ic="feet"></canvas><span>Course à deux<small>Celui qui saute le plus de crabes gagne.</small></span></button>
+<button data-duel="catch"><canvas data-ic="burger"></canvas><span>Attrape-bouffe à deux<small>Celui qui attrape le plus de nourriture gagne.</small></span></button>
+<button data-hug><canvas data-ic="heart"></canvas><span>Faire un câlin<small>Ça rend les deux Pixou heureux.</small></span></button>
+<button data-gift><canvas data-ic="coin"></canvas><span>Offrir 10 pièces<small>Un cadeau pour ton copain.</small></span></button></div><div class="row"><button data-nbstop>Dire au revoir</button></div>`,
 beast:()=>{const tr=traits();return `<h2>Bestiaire · ${S.seen.length}/30</h2><p>Quand la barre Métamorphose est pleine, ${esc(N())} se transforme selon sa vie depuis la dernière fois : ce qu'il mange, son poids, le sport, les jeux, les balades, la propreté et les soins. Les formes épiques et extrêmement rares demandent toutes leurs conditions.</p>
 <div class="tags"><span>En ce moment :</span>${tr.length?tr.map(g=>`<span class="ok">${TAG[g]}</span>`).join(''):'<span>pas encore de tendance</span>'}</div>
 <div class="grid">${FORMS.map((f,i)=>{const k=S.seen.includes(i);return `<button tabindex="-1"><canvas class="pv" data-fm="${i}"></canvas>${k?f.n:'???'}<span class="rar r${f.r}">${['Commun','Rare','Épique','Extrême'][f.r]}</span><small>${k?f.tg.map(g=>TAG[g]).join(', '):'Indice : '+TAG[f.tg[0]]}</small></button>`}).join('')}</div>${close}`},
@@ -535,12 +543,12 @@ return `<h2>Studio photo</h2><div class="chips">${BGS.map((b,i)=>`<button data-b
 <div class="chips">${[['happy','Sourire'],['base','Normal'],['wink',"Clin d'œil"],['eat','Surpris'],['left','Regard à gauche'],['right','Regard à droite']].map(p=>`<button data-pose="${p[0]}" class="${p[0]===photo.pose?'sel':''}">${p[1]}</button>`).join('')}</div>
 <div class="row"><button class="go big" data-snap>Clic !</button>${(dl||AND)&&al.length?'<button data-save>Enregistrer la dernière</button>':''}<button data-close>Fermer</button></div>
 ${al.length?`<p style="margin-top:10px">Album (${al.length}/12)</p><div class="album">${al.map(s=>`<img alt="Photo de ${esc(N())}" src="${s}">`).join('')}</div>`:''}`}};
-function previews(){pn.querySelectorAll('canvas[data-rm]').forEach(c=>roomPreview(c,Object.assign({},S.home,{[htab]:+c.dataset.rm})));pn.querySelectorAll('canvas[data-it]').forEach(c=>{c.width=26;c.height=22;const i=+c.dataset.it,g=c.getContext('2d');paint(g,petLayers({eq:{[T[ITEMS[i].t][0]]:i},m:'happy'}),5,5,1,0)});
+function previews(){const fl=friendList();pn.querySelectorAll('canvas[data-fr]').forEach(c=>{c.width=26;c.height=22;const f=fl[+c.dataset.fr];if(f)paint(c.getContext('2d'),petLayers({form:f.form,col:f.col,eq:f.eq,m:'happy'}),5,5,1,0)});pn.querySelectorAll('canvas[data-rm]').forEach(c=>roomPreview(c,Object.assign({},S.home,{[htab]:+c.dataset.rm})));pn.querySelectorAll('canvas[data-it]').forEach(c=>{c.width=26;c.height=22;const i=+c.dataset.it,g=c.getContext('2d');paint(g,petLayers({eq:{[T[ITEMS[i].t][0]]:i},m:'happy'}),5,5,1,0)});
 pn.querySelectorAll('canvas[data-fm]').forEach(c=>{c.width=26;c.height=22;const i=+c.dataset.fm,g=c.getContext('2d');paint(g,petLayers({form:i,eq:{}}),5,5,1,0,!S.seen.includes(i))})}
 
 ACTS.forEach(a=>document.getElementById('a-'+a[0]).onclick=()=>{beep();act(a[0])});
 function act(k){
-if(['feed','games','sport','dress','beast','home'].includes(k)){openMenu(menu===k?'':k);return}
+if(['feed','games','sport','dress','beast','home','friends'].includes(k)){openMenu(menu===k?'':k);return}
 if(k==='photo'){mode='photo';openMenu('photo');say('Souris pour la photo !');return}
 openMenu('');
 if(k==='wash'){mode='wash';washT=0;say('Plouf ! Un bon bain pour '+N()+'.');ui()}
@@ -564,12 +572,12 @@ if(tag==='love')for(let i=0;i<3;i++)parts.push({k:'heart',x:petX+14+i*10,y:30,v:
 tag==='hate'?beep(200,.2):tune([660,880]);save();ui()}
 
 /* mini-jeux */
-function endGame(name,coins,xp,fx){if(mode==='run'||mode==='muscu')S.hist.sp++;else S.hist.g++;coins=Math.max(0,Math.round(coins));S.coins+=coins;addXP(xp);if(fx)fx();['hunger','joy','clean','energy','weight','force'].forEach(k=>S[k]=cl(S[k]));
+function endGame(name,coins,xp,fx){if(game&&game.duel){duelEnd(Math.max(0,Math.round(coins)));return}if(mode==='run'||mode==='muscu')S.hist.sp++;else S.hist.g++;coins=Math.max(0,Math.round(coins));S.coins+=coins;addXP(xp);if(fx)fx();['hunger','joy','clean','energy','weight','force'].forEach(k=>S[k]=cl(S[k]));
 mode='home';game=null;hold=0;petX=36;pn.innerHTML='';mood=coins?'happy':'sad';moodT=30;coins?tune([784,1046,1318]):beep(220,.2);
 say(name+' : +'+coins+' pièce'+(coins>1?'s':''),140);save();ui()}
-function startGame(k){openMenu('');
-if(k!=='guess'&&S.energy<10){say(N()+' est trop fatigué. Fais-le dormir.');return}
-if((k==='run'||k==='muscu')&&S.hunger<10){say(N()+' a trop faim pour faire du sport.');return}
+function startGame(k,duel){openMenu('');
+if(!duel&&k!=='guess'&&S.energy<10){say(N()+' est trop fatigué. Fais-le dormir.');return}
+if(!duel&&(k==='run'||k==='muscu')&&S.hunger<10){say(N()+' a trop faim pour faire du sport.');return}
 beep();petX=36;mode=k;
 if(k==='guess'){game={n:0,score:0,wait:false};guessUI()}
 if(k==='catch'){game={t:0,items:[],score:0,px:44};pn.innerHTML=`<p id="gp">Attrape la nourriture !</p><div class="row"><button class="big" data-dir="-1" aria-label="Gauche">◀</button><button class="big" data-dir="1" aria-label="Droite">▶</button></div><div class="row"><button data-quit>Arrêter</button></div>`}
@@ -610,6 +618,11 @@ else if(d.item){const i=+d.item,sl=T[ITEMS[i].t][0];
 if(S.owned.includes(i)){if(S.eq[sl]===i)delete S.eq[sl];else S.eq[sl]=i;beep(880,.05)}
 else{const p=price(i);if(S.coins>=p){S.coins-=p;S.owned.push(i);S.eq[sl]=i;tune([660,880,1175]);say('Débloqué : '+ITEMS[i].n+' !');mood='happy';moodT=20}else{beep(220,.12);say('Il te manque '+(p-S.coins)+' pièces. Joue aux mini-jeux !')}}
 save();openMenu('dress')}
+else if('nbsearch' in d)nbSearch();
+else if('nbstop' in d)nbStop();
+else if(d.duel){if(NB.st==='on')startDuel(d.duel,(Math.random()*4294967296)>>>0,true)}
+else if('hug' in d){nbSend({t:'hug'});hugFx();say(N()+' fait un câlin à '+(NB.peer?NB.peer.name:'son copain')+' !',60)}
+else if('gift' in d){if(S.coins<10){beep(220,.12);say("Tu n'as pas assez de pièces.")}else{S.coins-=10;nbSend({t:'gift',v:10});beep(880);say('Tu offres 10 pièces à '+(NB.peer?NB.peer.name:'ton copain')+' !');save();ui()}}
 else if(d.htab){htab=d.htab;beep(700,.03);openMenu('home')}
 else if(d.home){const i=+d.home,it=HCAT[htab][1][i],own=it[1]===0||S.hown.includes(htab+i);let placed=true;
 if(!own){if(S.coins<it[1]){beep(220,.12);say('Il te manque '+(it[1]-S.coins)+' pièces. Joue aux mini-jeux !');return}S.coins-=it[1];S.hown.push(htab+i);tune([660,880,1175]);say('Nouveau : '+it[0]+' !');mood='happy';moodT=20}
@@ -666,8 +679,40 @@ S.joy=cl(S.joy+Math.min(25,d/150));S.weight=cl(S.weight-Math.min(15,d/800));S.en
 let bonus='';if(!S.goal&&S.dayReal>=GOAL){S.goal=true;S.coins+=15;bonus=' Objectif du jour atteint : +15 pièces !'}
 if(d>=100||bonus){say('Tu as marché '+fmt(d)+' pas ! '+N()+' gagne '+coins+' pièce'+(coins>1?'s':'')+'.'+bonus,160);mood='happy';moodT=40;tune([523,659,784,1046]);for(let i=0;i<5;i++)parts.push({k:'coin',x:petX+6+i*9,y:40,v:.7,t:26})}
 save();ui()}
-window.onBack=()=>{if(menu){if(mode==='photo')mode='home';openMenu('');return true}if(mode==='walk'){walkEnd();return true}if(['catch','simon','guess','run','muscu'].includes(mode)){endGame('Partie arrêtée',0,0);return true}return false};
+window.onBack=()=>{if(mode==='visit'){nbStop();return true}if(menu){if(mode==='photo')mode='home';openMenu('');return true}if(mode==='walk'){walkEnd();return true}if(['catch','simon','guess','run','muscu'].includes(mode)){endGame('Partie arrêtée',0,0);return true}return false};
 if(AND){try{realSteps(AND.getTotalSteps())}catch(e){}}
+
+/* copains à proximité (appli Android) */
+const NBOK=!!(AND&&AND.nearbyStart);
+let NB={st:'off',peer:null,host:false,mine:null,theirs:null,hug:false},R0=null;
+const friendList=()=>Object.values(S.friends||{}).sort((a,b)=>(b.last||0)-(a.last||0));
+function nbSend(o){if(NBOK)try{AND.nearbySend(JSON.stringify(o))}catch(e){}}
+function nbSearch(){if(!NBOK)return;NB={st:'search',peer:null,host:false,mine:null,theirs:null,hug:false};try{AND.nearbyStart(N().replace(/\|/g,'')+'|'+Math.random().toString(36).slice(2,8))}catch(e){NB.st='off'}openMenu('friends')}
+function nbStop(){if(NBOK)try{AND.nearbyStop()}catch(e){}const was=NB.peer;NB.st='off';NB.peer=null;if(mode==='visit'){mode='home';petX=36}if(was)say('Au revoir '+was.name+' !');openMenu(menu==='friends'?'friends':'')}
+function sanitizeEq(e){const o={};if(e&&typeof e==='object')SLOTS.forEach(sl=>{const v=+e[sl];if(Number.isInteger(v)&&v>=0&&v<100&&T[ITEMS[v].t][0]===sl)o[sl]=v});return o}
+window.onNearby=(ev,data)=>{
+if(ev==='searching'){NB.st='search';if(menu==='friends')openMenu('friends')}
+else if(ev==='error'){NB.st='off';say(data==='perm'?'Il faut autoriser « Appareils à proximité » et la localisation pour trouver tes copains.':'Recherche impossible. Vérifie que le Bluetooth et le Wi-Fi sont allumés.',200);if(menu==='friends')openMenu('friends')}
+else if(ev==='connected'){let d={};try{d=JSON.parse(data)}catch(e){}NB.st='on';NB.host=!!d.host;nbSend({t:'hello',uid:S.uid,name:N(),form:S.form,col:S.col,eq:S.eq,k:wk()})}
+else if(ev==='disconnected'){const was=NB.peer;NB.st='off';NB.peer=null;if(mode==='visit'){mode='home';petX=36;openMenu('')}if(game&&game.duel)NB.theirs=null;say(was?was.name+' est parti.':'Connexion perdue.',120);if(menu==='friends')openMenu('friends');ui()}
+else if(ev==='msg'){let m;try{m=JSON.parse(data)}catch(e){return}nbMsg(m)}};
+function nbMsg(m){
+if(m.t==='hello'){const fm=Number.isInteger(+m.form)&&+m.form>=-1&&+m.form<FORMS.length?+m.form:-1;
+NB.peer={uid:String(m.uid||'x').slice(0,12),name:String(m.name||'Copain').slice(0,12),form:fm,col:Math.abs(+m.col||0)%BABY.length,eq:sanitizeEq(m.eq),k:Math.max(-1,Math.min(2,Math.round(+m.k||0)))};
+const f=S.friends[NB.peer.uid]||{n:0};Object.assign(f,{name:NB.peer.name,form:fm,col:NB.peer.col,eq:NB.peer.eq,last:Date.now()});f.n++;S.friends[NB.peer.uid]=f;S.hist.f=(S.hist.f||0)+1;addXP(5);
+mode='visit';openMenu('visit');mood='happy';moodT=40;tune([523,659,784,1046]);say(NB.peer.name+' vient te rendre visite !',120);save();ui()}
+else if(m.t==='start'&&(m.g==='run'||m.g==='catch')&&NB.peer)startDuel(m.g,(+m.seed)>>>0,false);
+else if(m.t==='score'){NB.theirs=Math.max(0,+m.v||0);duelCheck()}
+else if(m.t==='hug'){hugFx();say((NB.peer?NB.peer.name:'Ton copain')+' fait un câlin à '+N()+' !',60)}
+else if(m.t==='gift'){const v=Math.max(0,Math.min(10,Math.round(+m.v||0)));S.coins+=v;tune([880,1175]);say((NB.peer?NB.peer.name:'Ton copain')+" t'offre "+v+' pièces !',120);save();ui()}}
+function hugFx(){S.joy=cl(S.joy+(NB.hug?2:10));NB.hug=true;mood='happy';moodT=30;for(let i=0;i<6;i++)parts.push({k:'heart',x:36+i*8,y:28+(i%2)*6,v:.6,t:30});tune([660,880,1046]);save()}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function startDuel(g,seed,me){if(me)nbSend({t:'start',g,seed});NB.mine=null;NB.theirs=null;if(!R0)R0=Math.random;Math.random=mulberry(seed);mode='home';startGame(g,true);if(game)game.duel=true;say('Duel contre '+(NB.peer?NB.peer.name:'ton copain')+' : à toi de jouer !',60)}
+function duelEnd(sc){if(R0){Math.random=R0;R0=null}NB.mine=sc;game=null;hold=0;pn.innerHTML='';mode=NB.peer?'visit':'home';petX=36;if(NB.st==='on')nbSend({t:'score',v:sc});say('Ton score : '+sc+'. On attend '+(NB.peer?NB.peer.name:'ton copain')+'…',999);duelCheck();ui()}
+function duelCheck(){if(NB.mine==null)return;if(NB.theirs==null&&NB.st==='on')return;const a=NB.mine,b=NB.theirs==null?-1:NB.theirs,win=a>b,tie=a===b,c=win?15:tie?10:5;
+S.coins+=c;addXP(4);S.joy=cl(S.joy+(win?10:4));mood=win||tie?'happy':'sad';moodT=40;win?tune([784,988,1175,1568]):beep(300,.2);
+say((win?'Gagné ! ':tie?'Égalité ! ':'Perdu… ')+a+' contre '+(b<0?'?':b)+'. +'+c+' pièces',200);NB.mine=null;NB.theirs=null;save();
+if(NB.st==='on'&&NB.peer){mode='visit';openMenu('visit')}else{mode='home';openMenu('')}ui()}
 
 /* boucle */
 setInterval(()=>{fr++;const slow=fr%2===0;
