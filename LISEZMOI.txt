@@ -37,3 +37,8 @@ Copains (version 2) :
 - Bouton Copains > « Chercher des copains » sur les deux téléphones, en même temps.
 - Au premier essai, accepte « Appareils à proximité » et « Localisation ».
 - Une fois connectés : visite, câlin, cadeau de 10 pièces, et duels (course, attrape-bouffe).
+
+Copains par QR code (sans Bluetooth ni internet) :
+- Copains > Montrer ma carte / Défi / Offrir 10 pièces : un QR code s'affiche.
+- Le copain fait Copains > Scanner un QR code.
+- Défi : tu joues, ton copain scanne et joue le même parcours, puis tu scannes son code résultat.

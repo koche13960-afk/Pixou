@@ -34,6 +34,10 @@ import com.google.android.gms.nearby.connection.PayloadCallback;
 import com.google.android.gms.nearby.connection.PayloadTransferUpdate;
 import com.google.android.gms.nearby.connection.Strategy;
 
+import com.google.mlkit.vision.barcode.common.Barcode;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning;
+
 import org.json.JSONObject;
 
 import java.io.OutputStream;
@@ -277,6 +281,11 @@ public class MainActivity extends Activity implements SensorEventListener {
         public void onPayloadTransferUpdate(String id, PayloadTransferUpdate update) { }
     };
 
+    private void sendQr(String value) {
+        final String js = "window.onQrScanned&&window.onQrScanned(" + JSONObject.quote(value == null ? "" : value) + ")";
+        web.post(() -> web.evaluateJavascript(js, null));
+    }
+
     /* ---------- Retour ---------- */
 
     private void closeApp() {
@@ -306,6 +315,17 @@ public class MainActivity extends Activity implements SensorEventListener {
                 if (nearby != null && peerId != null) {
                     nearby.sendPayload(peerId, Payload.fromBytes(json.getBytes(StandardCharsets.UTF_8)));
                 }
+            });
+        }
+
+        /** Scanner de QR code de Google (aucune autorisation caméra nécessaire). */
+        @JavascriptInterface public void scanQr() {
+            runOnUiThread(() -> {
+                GmsBarcodeScannerOptions o = new GmsBarcodeScannerOptions.Builder()
+                        .setBarcodeFormats(Barcode.FORMAT_QR_CODE).build();
+                GmsBarcodeScanning.getClient(MainActivity.this, o).startScan()
+                        .addOnSuccessListener(b -> sendQr(b.getRawValue()))
+                        .addOnFailureListener(e -> sendQr(""));
             });
         }
 
