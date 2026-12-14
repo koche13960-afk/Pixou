@@ -27,13 +27,14 @@ canvas{image-rendering:pixelated}
 #scr{display:block;width:100%;aspect-ratio:4/3;border-radius:8px;background:#ffe7c2;touch-action:manipulation;cursor:pointer}
 .hud{display:flex;justify-content:space-between;gap:8px;color:#fff;font-size:15px;margin:10px 4px 0;flex-wrap:wrap}
 .hud b{font-weight:700}
+#hname{background:none;border:0;color:#fff;font-size:15px;padding:4px 0;min-height:32px;text-decoration:underline dotted;text-underline-offset:3px}
 #msg{margin:8px 0 0;background:var(--cream);color:var(--dark);border:3px solid var(--dark);border-radius:14px;padding:8px 12px;font-size:17px;min-height:46px;text-align:center}
 </style>
 <div class="wrap">
 <div class="dev">
 <h1 class="brand">PIXOU</h1>
 <div class="frame"><canvas id="scr" width="120" height="90" aria-label="Écran du Pixou"></canvas></div>
-<div class="hud"><span id="hname"></span><span>Pièces : <b id="hcoin">0</b></span></div>
+<div class="hud"><button id="hname" aria-label="Changer le nom"></button><span>Pièces : <b id="hcoin">0</b></span></div>
 <p id="msg">Tape sur l'œuf pour le réchauffer !</p>
 
 <style>
@@ -501,7 +502,7 @@ document.getElementById('wl').textContent=S.stage==='pet'?wLabel():'—';documen
 const busy=S.stage!=='pet'||mode!=='home';
 ACTS.forEach(a=>{const b=document.getElementById('a-'+a[0]);b.disabled=busy||(S.sleep&&!['sleep','dress','beast','home'].includes(a[0]));b.classList.toggle('on',menu===a[0])});
 document.querySelector('#a-sleep span').textContent=S.sleep?'Réveiller':'Dormir';
-document.getElementById('hname').textContent=S.stage==='pet'?N()+' · '+(S.form>=0?FORMS[S.form].n:'Bébé'):'Œuf mystère';
+document.getElementById('hname').textContent=S.stage==='pet'?N()+' · '+(S.form>=0?FORMS[S.form].n:'Bébé')+' ✎':'Œuf mystère';
 document.getElementById('hcoin').textContent=S.coins;
 document.getElementById('foot').innerHTML=S.stage==='pet'?`<span>Âge : <b>${S.born?Math.floor((Date.now()-S.born)/864e5):0} j</b></span><span>Bestiaire : <b>${S.seen.length}/30</b></span><span>Habits : <b>${S.owned.length}/100</b></span><span>Pas : <b>${fmt(S.steps)}</b></span>`+(AND?(AND.hasSensor()?(AND.hasPermission()?`<span>Vrais pas aujourd'hui : <b>${fmt(S.day===today()?S.dayReal||0:0)} / ${fmt(GOAL)}</b></span>`:`<button id="perm">Activer le podomètre</button>`):'<span>Pas de podomètre sur ce téléphone</span>'):''):'';
 showMsg()}
@@ -535,6 +536,7 @@ visit:()=>`<h2>Visite de ${esc(NB.peer?NB.peer.name:'ton copain')}</h2><p>Jouez 
 <button data-duel="catch"><canvas data-ic="burger"></canvas><span>Attrape-bouffe à deux<small>Celui qui attrape le plus de nourriture gagne.</small></span></button>
 <button data-hug><canvas data-ic="heart"></canvas><span>Faire un câlin<small>Ça rend les deux Pixou heureux.</small></span></button>
 <button data-gift><canvas data-ic="coin"></canvas><span>Offrir 10 pièces<small>Un cadeau pour ton copain.</small></span></button></div><div class="row"><button data-nbstop>Dire au revoir</button></div>`,
+rename:()=>`<h2>Changer le nom</h2><p>Comment s'appelle ton Pixou ?</p><div class="row"><input id="rn" maxlength="12" value="${esc(N())}" aria-label="Nouveau nom"><button class="go" data-rnok>Valider</button></div>${close}`,
 beast:()=>{const tr=traits();return `<h2>Bestiaire · ${S.seen.length}/30</h2><p>Quand la barre Métamorphose est pleine, ${esc(N())} se transforme selon sa vie depuis la dernière fois : ce qu'il mange, son poids, le sport, les jeux, les balades, la propreté et les soins. Les formes épiques et extrêmement rares demandent toutes leurs conditions.</p>
 <div class="tags"><span>En ce moment :</span>${tr.length?tr.map(g=>`<span class="ok">${TAG[g]}</span>`).join(''):'<span>pas encore de tendance</span>'}</div>
 <div class="grid">${FORMS.map((f,i)=>{const k=S.seen.includes(i);return `<button tabindex="-1"><canvas class="pv" data-fm="${i}"></canvas>${k?f.n:'???'}<span class="rar r${f.r}">${['Commun','Rare','Épique','Extrême'][f.r]}</span><small>${k?f.tg.map(g=>TAG[g]).join(', '):'Indice : '+TAG[f.tg[0]]}</small></button>`}).join('')}</div>${close}`},
@@ -618,6 +620,7 @@ else if(d.item){const i=+d.item,sl=T[ITEMS[i].t][0];
 if(S.owned.includes(i)){if(S.eq[sl]===i)delete S.eq[sl];else S.eq[sl]=i;beep(880,.05)}
 else{const p=price(i);if(S.coins>=p){S.coins-=p;S.owned.push(i);S.eq[sl]=i;tune([660,880,1175]);say('Débloqué : '+ITEMS[i].n+' !');mood='happy';moodT=20}else{beep(220,.12);say('Il te manque '+(p-S.coins)+' pièces. Joue aux mini-jeux !')}}
 save();openMenu('dress')}
+else if('rnok' in d){const v=(document.getElementById('rn').value||'').trim().slice(0,12);if(v){S.name=v;save();say('Il s\'appelle maintenant '+v+' !');mood='happy';moodT=24;tune([660,880])}openMenu('')}
 else if('nbsearch' in d)nbSearch();
 else if('nbstop' in d)nbStop();
 else if(d.duel){if(NB.st==='on')startDuel(d.duel,(Math.random()*4294967296)>>>0,true)}
@@ -682,6 +685,8 @@ save();ui()}
 window.onBack=()=>{if(mode==='visit'){nbStop();return true}if(menu){if(mode==='photo')mode='home';openMenu('');return true}if(mode==='walk'){walkEnd();return true}if(['catch','simon','guess','run','muscu'].includes(mode)){endGame('Partie arrêtée',0,0);return true}return false};
 if(AND){try{realSteps(AND.getTotalSteps())}catch(e){}}
 
+document.getElementById('hname').onclick=()=>{if(S.stage!=='pet'||mode!=='home')return;beep();openMenu(menu==='rename'?'':'rename');const i=document.getElementById('rn');if(i){i.focus();i.select()}};
+pn.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rn'){e.preventDefault();pn.querySelector('[data-rnok]').click()}});
 /* copains à proximité (appli Android) */
 const NBOK=!!(AND&&AND.nearbyStart);
 let NB={st:'off',peer:null,host:false,mine:null,theirs:null,hug:false},R0=null;
